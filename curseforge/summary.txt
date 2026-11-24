@@ -1,0 +1,1 @@
+Ranks your ready turn-ins by XP and bag slots freed, then runs a timed turn-in round with Polestar's arrow.

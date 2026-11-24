@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#3a2a52"/>
+      <stop offset="0.6" stop-color="#1a1230"/>
+      <stop offset="1" stop-color="#07050f"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7dc7a"/>
+      <stop offset="0.5" stop-color="#c9952b"/>
+      <stop offset="1" stop-color="#7a5212"/>
+    </linearGradient>
+    <linearGradient id="sack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c58a52"/>
+      <stop offset="0.55" stop-color="#8c5a2e"/>
+      <stop offset="1" stop-color="#4a2c12"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2a8"/>
+      <stop offset="1" stop-color="#ffc400"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b48cff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#b48cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coin" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#fff0a0"/>
+      <stop offset="0.6" stop-color="#e0a92e"/>
+      <stop offset="1" stop-color="#8a5c10"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- the round: a dotted route from stop to stop -->
+  <path d="M84 420 C120 330 70 260 128 196 C170 150 150 96 214 78" fill="none" stroke="#b48cff" stroke-width="10"
+        stroke-linecap="round" stroke-dasharray="2 22" opacity="0.9"/>
+  <circle cx="84" cy="420" r="13" fill="#b48cff"/>
+  <circle cx="128" cy="196" r="13" fill="#b48cff"/>
+
+  <!-- glow under the hoard -->
+  <ellipse cx="300" cy="410" rx="180" ry="56" fill="url(#glow)"/>
+
+  <!-- coins spilling -->
+  <ellipse cx="196" cy="418" rx="38" ry="15" fill="url(#coin)" stroke="#4a3000" stroke-width="5"/>
+  <ellipse cx="410" cy="420" rx="34" ry="13" fill="url(#coin)" stroke="#4a3000" stroke-width="5"/>
+  <ellipse cx="380" cy="398" rx="30" ry="12" fill="url(#coin)" stroke="#4a3000" stroke-width="5"/>
+
+  <!-- the sack -->
+  <path d="M300 172 C250 172 234 196 240 214 C176 252 160 330 182 378 C202 420 262 432 300 432
+           C338 432 398 420 418 378 C440 330 424 252 360 214 C366 196 350 172 300 172 Z"
+        fill="url(#sack)" stroke="#2a1606" stroke-width="10" stroke-linejoin="round"/>
+  <!-- its gathered top, then the tie -->
+  <path d="M250 212 C242 184 252 158 268 140 C280 158 290 160 300 140 C310 160 320 158 332 140
+           C348 158 358 184 350 212 Z" fill="url(#sack)" stroke="#2a1606" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M246 214 C280 228 320 228 354 214" fill="none" stroke="#e8c06a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M214 258 A110 110 0 0 1 262 230" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"
+        opacity="0.25"/>
+
+  <!-- the turn-in mark on the sack -->
+  <path d="M268 300 C268 262 332 258 332 296 C332 322 304 324 302 346" fill="none" stroke="#3a2400"
+        stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M268 300 C268 262 332 258 332 296 C332 322 304 324 302 346" fill="none" stroke="url(#mark)"
+        stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="302" cy="386" r="17" fill="url(#mark)" stroke="#3a2400" stroke-width="7"/>
+
+  <!-- gilded frame -->
+  <rect x="12" y="12" width="488" height="488" rx="34" fill="none" stroke="url(#gold)" stroke-width="16"/>
+  <rect x="24" y="24" width="464" height="464" rx="26" fill="none" stroke="#000000" stroke-opacity="0.55"
+        stroke-width="3"/>
+</svg>

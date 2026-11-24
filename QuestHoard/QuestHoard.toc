@@ -1,0 +1,28 @@
+## Interface: 16001
+## Title: QuestHoard
+## Notes: Your ready-to-turn-in quests by XP, a turn-in round with Polestar's arrow, and the quest items you're done with.
+## Author: SideQuest
+## Version: @project-version@
+## IconTexture: Interface\Icons\INV_Misc_Bag_10
+## AddonCompartmentFunc: QuestHoard_OnAddonCompartmentClick
+## SavedVariablesPerCharacter: QuestHoardDB
+## OptionalDeps: Polestar, Questie, TomTom, EllesmereUI
+## X-License: MIT
+## X-Curse-Project-ID: 1829089
+## X-Website: https://github.com/SideQuest-Guild/quest-hoard
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+Logic.lua
+Locate.lua
+Arrow.lua
+Cleanup.lua
+Look.lua
+Window.lua
+Tracker.lua
+Bags.lua
+QuestHoard.lua
+Options.lua
+Minimap.lua
