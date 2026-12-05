@@ -182,7 +182,7 @@ local function makeRow(parent, i)
     r:RegisterForDrag("LeftButton")
     r:SetScript("OnDragStart", function(self)
         local stop = self.quest and not self.quest.deferred and self.quest.stop
-        if QuestHoardDB.order == "xp" or not (stop and stop.map and not stop.skipped) then
+        if QuestHoardSettings.order == "xp" or not (stop and stop.map and not stop.skipped) then
             return
         end
         dragging = { key = stop.key, from = stopIndex(stop.key) }
@@ -362,7 +362,7 @@ local function create()
     local order = button(w, "Order: round", 100)
     order:SetPoint("BOTTOMLEFT", 12, 8)
     order:SetScript("OnClick", function()
-        QuestHoardDB.order = QuestHoardDB.order == "xp" and "round" or "xp"
+        QuestHoardSettings.order = QuestHoardSettings.order == "xp" and "round" or "xp"
         ns.UpdateWindow()
     end)
     w.Order = order
@@ -386,7 +386,7 @@ local function create()
     auto.Label:SetPoint("LEFT", auto, "RIGHT", 0, 1)
     auto.Label:SetText("Auto")
     auto:SetScript("OnClick", function(self)
-        QuestHoardDB.auto = self:GetChecked() and true or false
+        QuestHoardSettings.auto = self:GetChecked() and true or false
         ns.Refresh()
     end)
     auto:SetScript("OnEnter", function(self)
@@ -426,7 +426,7 @@ end
 -- The rows in the order shown: { quest, number (the stop's place in the round), current }.
 local function ordered(state)
     local out = {}
-    if QuestHoardDB.order == "xp" then
+    if QuestHoardSettings.order == "xp" then
         for _, q in ipairs(state.snap.quests) do
             out[#out + 1] = { quest = q, current = q.stop ~= nil and q.stop == state.route.current }
         end
@@ -511,10 +511,10 @@ function ns.UpdateWindow()
     window.ListChild:SetHeight(math.max(#list * ROW, 1))
     window.Empty:SetShown(#list == 0)
     window.Clear:SetEnabled(snap.deferred.count > 0)
-    window.Order:SetText(QuestHoardDB.order == "xp" and "Order: XP" or "Order: round")
+    window.Order:SetText(QuestHoardSettings.order == "xp" and "Order: XP" or "Order: round")
     window.Start:SetText(active and "End round" or "Start round")
     window.Start:SetEnabled(active or #route.stops > 0)
-    window.Auto:SetChecked(QuestHoardDB.auto ~= false)
+    window.Auto:SetChecked(QuestHoardSettings.auto ~= false)
     window.ResetOrder:SetShown(QuestHoardDB.manual ~= nil)
 
     local status = {}

@@ -5,6 +5,7 @@
 ## Version: @project-version@
 ## IconTexture: Interface\Icons\INV_Misc_Bag_10
 ## AddonCompartmentFunc: QuestHoard_OnAddonCompartmentClick
+## SavedVariables: QuestHoardSettings
 ## SavedVariablesPerCharacter: QuestHoardDB
 ## OptionalDeps: Polestar, Questie, TomTom, EllesmereUI
 ## X-License: MIT

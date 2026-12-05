@@ -2,7 +2,8 @@
 -- Saved data, the round's state, events, slash commands and chat output.
 --
 -- QuestHoardDB (per character): deferred = { [questID] = true }, round = { active, done, total, skipped =
--- { [stop key] = true } }, tracker position, window position. A round runs from Start to End: while it runs the
+-- { [stop key] = true } }, tracker position, window position, dragged order, minimap button. QuestHoardSettings
+-- (account-wide): the settings page (`ns.SETTING_KEYS`). A round runs from Start to End: while it runs the
 -- tracker shows the next stop and the arrow follows it.
 
 local _, ns = ...
@@ -38,7 +39,7 @@ end
 -- The arrow follows the round's current stop; it's pointed again only when the stop changes, or when no arrow
 -- took it before (a database or Polestar still loading).
 local function followArrow(route)
-    if not (round().active and QuestHoardDB.autoArrow ~= false) then
+    if not (round().active and QuestHoardSettings.autoArrow ~= false) then
         return
     end
     local current = route.current
@@ -58,14 +59,14 @@ local retrying = false
 
 --- QH.Plan's options from the settings and the round: skips, your dragged order, portals and hearth.
 function ns.PlanOptions()
-    return { skipped = round().skipped, order = QuestHoardDB.manual, noPortals = QuestHoardDB.portals == false,
-        noHearth = QuestHoardDB.hearth == false }
+    return { skipped = round().skipped, order = QuestHoardDB.manual, noPortals = QuestHoardSettings.portals == false,
+        noHearth = QuestHoardSettings.hearth == false }
 end
 
 -- Auto mode (on unless switched off): a round runs by itself while a quest is ready to turn in and ends once
 -- they're all in. Ending one yourself holds it off until a quest you weren't holding becomes ready.
 local function autoRound(route)
-    if QuestHoardDB.auto == false then
+    if QuestHoardSettings.auto == false then
         return
     end
     local r = round()
@@ -93,7 +94,7 @@ function ns.Refresh()
     if not QuestHoardDB then
         return
     end
-    if not (round().active or ns.WindowShown() or QuestHoardDB.auto ~= false) then
+    if not (round().active or ns.WindowShown() or QuestHoardSettings.auto ~= false) then
         return
     end
     local snap = QH.Build(QuestHoardDB.deferred)
@@ -266,6 +267,21 @@ end
 
 local handlers = {}
 
+--- The settings page's keys, kept account-wide in QuestHoardSettings: switching Auto round off once holds on
+-- every character. They used to be per character (QuestHoardDB); `ns.MigrateSettings` moves them over.
+ns.SETTING_KEYS = { "auto", "hearth", "autoArrow", "portals", "tracker", "order", "look" }
+
+--- Moves a character's own settings into the account-wide ones. A value already account-wide wins; a character
+-- that switched something off (or changed it) before the move carries that over when nothing account-wide is set.
+function ns.MigrateSettings(settings, db)
+    for _, key in ipairs(ns.SETTING_KEYS) do
+        if settings[key] == nil then
+            settings[key] = db[key]
+        end
+        db[key] = nil
+    end
+end
+
 function handlers.ADDON_LOADED(name)
     if name ~= "QuestHoard" then
         return
@@ -275,6 +291,8 @@ function handlers.ADDON_LOADED(name)
     QuestHoardDB.round = QuestHoardDB.round or { active = false, done = 0, skipped = {} }
     QuestHoardDB.round.skipped = QuestHoardDB.round.skipped or {}
     QuestHoardDB.minimap = QuestHoardDB.minimap or {} -- LibDBIcon's: hide, minimapPos
+    QuestHoardSettings = QuestHoardSettings or {}
+    ns.MigrateSettings(QuestHoardSettings, QuestHoardDB)
 end
 
 -- A round that was running at logout runs again; positions are known once you're in the world.

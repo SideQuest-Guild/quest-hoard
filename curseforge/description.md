@@ -56,7 +56,7 @@ None of these are required.
 
 ## Settings
 
-Options > AddOns > QuestHoard, also from the tracker's cog, the list's Settings button or a right-click on the minimap button:
+Options > AddOns > QuestHoard, also from the tracker's cog, the list's Settings button or a right-click on the minimap button. They're shared by all your characters, so switching Auto round off once holds everywhere:
 
 - start rounds by themselves, or only when you ask
 - use your Hearthstone in the round, or not

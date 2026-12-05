@@ -1,8 +1,8 @@
 -- QuestHoard/Options.lua
 -- QuestHoard's page under the game menu's Options > AddOns (Settings.RegisterAddOnCategory), the same API
--- QuestPing and SideQuest use on Forever. Every row reads and writes the QuestHoardDB field the addon reads; an
--- unset field means the default. /hoard options, the list's Settings button, the tracker's cog and a right-click
--- on the minimap button open it.
+-- QuestPing and SideQuest use on Forever. Every row reads and writes the QuestHoardSettings field the addon reads
+-- (account-wide: one switch holds on every character); an unset field means the default. /hoard options, the
+-- list's Settings button, the tracker's cog and a right-click on the minimap button open it.
 
 local _, ns = ...
 
@@ -32,7 +32,7 @@ end
 
 local function checkbox(key, name, default, tooltip, onChange)
     local variable = "QUESTHOARD_" .. key:upper()
-    local setting = Settings.RegisterAddOnSetting(category, variable, key, QuestHoardDB, Settings.VarType.Boolean,
+    local setting = Settings.RegisterAddOnSetting(category, variable, key, QuestHoardSettings, Settings.VarType.Boolean,
         name, default)
     Settings.CreateCheckbox(category, setting, tooltip)
     Settings.SetOnValueChangedCallback(variable, onChange or ns.Refresh)
@@ -40,7 +40,7 @@ end
 
 local function dropdown(key, name, default, choices, tooltip, onChange)
     local variable = "QUESTHOARD_" .. key:upper()
-    local setting = Settings.RegisterAddOnSetting(category, variable, key, QuestHoardDB, Settings.VarType.String,
+    local setting = Settings.RegisterAddOnSetting(category, variable, key, QuestHoardSettings, Settings.VarType.String,
         name, default)
     Settings.CreateDropdown(category, setting, function()
         local options = Settings.CreateControlTextContainer()
@@ -67,7 +67,7 @@ local function register()
         "Point the arrow at the round's next stop, and on to the next one after each turn-in: Polestar's arrow when "
             .. "Polestar is installed, else TomTom's (the one Questie uses), else the game's waypoint. Off: the arrow "
             .. "points only when you click a stop.", function()
-            if QuestHoardDB.autoArrow == false then
+            if QuestHoardSettings.autoArrow == false then
                 ns.arrowState = nil
             end
             ns.Refresh()

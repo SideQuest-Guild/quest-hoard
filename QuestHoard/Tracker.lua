@@ -91,7 +91,7 @@ end
 -- The arrow's line: "Arrow: Polestar", or why no arrow points at the stop.
 local function arrowLine()
     local a = ns.arrowState
-    if QuestHoardDB.autoArrow == false then
+    if QuestHoardSettings.autoArrow == false then
         return GREY .. "Arrow: off in the settings (click the stop to point it)|r"
     elseif not a then
         return ""
@@ -234,7 +234,7 @@ local function openXP(route)
 end
 
 function ns.UpdateTracker()
-    local active = QuestHoardDB and QuestHoardDB.round.active and QuestHoardDB.tracker ~= false
+    local active = QuestHoardDB and QuestHoardDB.round.active and QuestHoardSettings.tracker ~= false
     if not active then
         if tracker then
             tracker:Hide()

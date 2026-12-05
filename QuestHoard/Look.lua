@@ -1,6 +1,6 @@
 -- QuestHoard/Look.lua
 -- How QuestHoard's frames look: the game's own (tooltip border, red buttons), or EllesmereUI's when it's installed
--- (flat dark panel, 1px border, its font and accent colour), chosen in the settings (QuestHoardDB.look: "auto",
+-- (flat dark panel, 1px border, its font and accent colour), chosen in the settings (QuestHoardSettings.look: "auto",
 -- "blizzard" or "ellesmere"; auto is EllesmereUI's look when it's installed). EllesmereUI is only read: its public
 -- getters (GetFontPath, GetTooltipBg, ELLESMERE_GREEN...), every call guarded.
 
@@ -19,7 +19,7 @@ end
 
 --- "ellesmere" or "blizzard": the look the frames use now.
 function ns.Look()
-    local want = QuestHoardDB and QuestHoardDB.look or "auto"
+    local want = QuestHoardSettings and QuestHoardSettings.look or "auto"
     if want == "blizzard" or not eui() then
         return "blizzard"
     end

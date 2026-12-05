@@ -3,7 +3,7 @@ max_line_length = 120
 unused_args = false -- WoW handler signatures are fixed
 
 globals = {
-    "QuestHoardDB", "SLASH_QUESTHOARD1", "SLASH_QUESTHOARD2", "QuestHoard_OnAddonCompartmentClick",
+    "QuestHoardDB", "QuestHoardSettings", "SLASH_QUESTHOARD1", "SLASH_QUESTHOARD2", "QuestHoard_OnAddonCompartmentClick",
 }
 
 -- The WoW client API the addon reads.

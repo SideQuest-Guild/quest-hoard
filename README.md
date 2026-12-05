@@ -28,7 +28,8 @@ At the top: the **Ready** quests' XP, share of your level and where they'd leave
 
 With **Auto** on (the default; the box under the list, or the settings) a round runs by itself while a quest is
 ready to turn in, and ends once they're all in. Ending one yourself holds it off until another quest becomes
-ready. Without Auto, **Start round** (or `/hoard start`) starts one.
+ready. Untick Auto to have rounds only when you ask: **Start round** (or `/hoard start`) starts one. The switch
+holds on every character.
 
 - A small **tracker** shows the next stop: the NPC and quest, the zone, coordinates and distance, its XP, the XP
   still open on the round and its share of your level, how many quests are done ("2/13"), the travel time to this
@@ -80,6 +81,8 @@ Options > AddOns > QuestHoard (also `/hoard options`, the list's **Settings** bu
 right-click on the minimap button): Auto round, the Hearthstone, the arrow following the round, a party Mage's
 portals, the tracker, the list's order, the minimap button, and, with EllesmereUI installed, the **Theme**:
 EllesmereUI's flat panel, font and accent colour for the tracker and the bag cleanup list, or the game's look.
+These settings are shared by all your characters. The minimap button, positions, deferred quests and your
+dragged order stay per character.
 
 ## Commands
 
